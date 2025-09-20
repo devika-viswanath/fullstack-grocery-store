@@ -1,0 +1,27 @@
+{
+  "name": "grocery-store-app",
+  "version": "1.0.0",
+  "description": "Full-stack grocery store application with React frontend and Node.js backend",
+  "main": "index.js",
+  "scripts": {
+    "start": "concurrently --kill-others-on-fail \"npm run server\" \"npm run client\"",
+    "dev": "concurrently --kill-others-on-fail \"npm run server\" \"npm run client\"",
+    "install-all": "npm install && cd server && npm install && cd ../client && npm install",
+    "server": "cd server && npm run server",
+    "client": "cd client && npm run dev",
+    "clean": "pkill -f 'node.*server' || true && pkill -f 'vite' || true"
+  },
+  "keywords": [
+    "grocery",
+    "ecommerce",
+    "react",
+    "nodejs",
+    "express",
+    "mongodb"
+  ],
+  "author": "Grocery Store Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
