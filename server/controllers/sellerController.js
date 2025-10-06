@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
 
 // ================
-// Shared Helper
+// Shared Helper-Create & store login token.
 // ================
 const sendSellerToken = (res, email) => {
   const token = jwt.sign({ email }, process.env.JWT_SECRET, {
@@ -17,7 +17,7 @@ const sendSellerToken = (res, email) => {
 };
 
 // ================
-// Seller Login: POST /api/seller/login
+// Seller Login: POST /api/seller/login-Authenticate seller and issue token.
 // ================
 export const sellerLogin = async (req, res) => {
   try {
@@ -39,7 +39,7 @@ export const sellerLogin = async (req, res) => {
 };
 
 // ================
-// Seller Auth Check: GET /api/seller/is-auth
+// Seller Auth Check: GET /api/seller/is-auth-Verify seller authentication.
 // ================
 export const isSellerAuth = async (req, res) => {
   try {
@@ -51,7 +51,7 @@ export const isSellerAuth = async (req, res) => {
 };
 
 // ================
-// Seller Logout: GET /api/seller/logout
+// Seller Logout: GET /api/seller/logout-Clear token and log out seller.
 // ================
 export const SellerLogout = async (req, res) => {
   try {

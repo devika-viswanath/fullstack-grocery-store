@@ -2,7 +2,7 @@ import User from "../models/User.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
-// Helper: Create and send cookie
+// Helper: Create and send cookie->create & store user JWT cookie.
 const sendToken = (res, user) => {
   const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
     expiresIn: "7d",
@@ -18,7 +18,7 @@ const sendToken = (res, user) => {
 };
 
 // =======================
-// Register: POST /api/user/register
+// Register: POST /api/user/register-New user registration + auto-login.
 // =======================
 export const register = async (req, res) => {
   try {
@@ -48,7 +48,7 @@ export const register = async (req, res) => {
 };
 
 // =======================
-// Login: POST /api/user/login
+// Login: POST /api/user/login-Authenticate existing user + login cookie.
 // =======================
 export const login = async (req, res) => {
   try {
@@ -83,7 +83,7 @@ export const login = async (req, res) => {
 };
 
 // =======================
-// Auth Check: GET /api/user/is-auth
+// Auth Check: GET /api/user/is-auth-Verify user login and return user data.
 // =======================
 export const isAuth = async (req, res) => {
   try {
@@ -99,7 +99,7 @@ export const isAuth = async (req, res) => {
 };
 
 // =======================
-// Logout: GET /api/user/logout
+// Logout: GET /api/user/logout-Clear token and log out user.
 // =======================
 export const logout = async (req, res) => {
   try {
